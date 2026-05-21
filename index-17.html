@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animal Rainbow Sanctuary – Rumah Kasih untuk Hewan Terlantar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================
+       CSS VARIABLES
+    ============================ */
+    :root {
+      --pink:       #E91E8C;
+      --pink-hover: #C5176E;
+      --pink-pale:  #fce8f3;
+      --black:      #1a1a1a;
+      --gray:       #5a5a5a;
+      --white:      #ffffff;
+      --font-head:  'Playfair Display', serif;
+      --font-body:  'Nunito', sans-serif;
+    }
+
+    /* ============================
+       RESET & BASE
+    ============================ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--black);
+      /* Background image covers the full page fixed */
+      background-image: url('https://res.cloudinary.com/dyvav3opv/image/upload/v1779349617/background_hg9gs2.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ============================
+       BUTTONS
+    ============================ */
+    .btn-dark {
+      display: inline-block;
+      background: var(--black);
+      color: #fff;
+      padding: 11px 26px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-body);
+      transition: background .2s;
+    }
+    .btn-dark:hover { background: #333; }
+
+    .btn-pink {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--font-body);
+      transition: background .2s;
+    }
+    .btn-pink:hover { background: var(--pink-hover); }
+
+    /* ============================
+       NAVIGATION
+    ============================ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-brand svg { width: 58px; height: 58px; flex-shrink: 0; }
+
+    .brand-text {
+      font-size: 12.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--pink);
+      letter-spacing: -.2px;
+    }
+
+    .hamburger {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2.5px;
+      background: var(--black);
+      border-radius: 2px;
+      transition: .3s;
+    }
+
+    /* ============================
+       MOBILE MENU OVERLAY
+    ============================ */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: #fff;
+      overflow-y: auto;
+    }
+    .mobile-menu.open {
+      display: block;
+      animation: menuIn .22s ease;
+    }
+    @keyframes menuIn {
+      from { opacity: 0; transform: translateX(-16px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .menu-head svg { width: 48px; height: 48px; }
+
+    .menu-close {
+      background: none;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .mobile-menu nav-links { display: block; }
+    .mobile-menu a.mlink {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #f5f5f5;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--black);
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .mobile-menu a.mlink:hover { color: var(--pink); }
+    .mlink-arrow { color: #ccc; font-size: 18px; }
+
+    /* ============================
+       HERO
+    ============================ */
+    .hero {
+      position: relative;
+      height: 390px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 62%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .hero-card {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 57%;
+      background: var(--pink);
+      border-radius: 28px 0 0 28px;
+      padding: 30px 26px 30px 30px;
+      color: #fff;
+      box-shadow: -10px 0 40px rgba(0,0,0,0.18);
+    }
+
+    .hero-card h1 {
+      font-family: var(--font-head);
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      opacity: .95;
+      font-weight: 600;
+    }
+
+    /* ============================
+       ABOUT / MISSION SECTION
+    ============================ */
+    .about-section {
+      background: #fff;
+      padding: 68px 24px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Scattered paw watermarks */
+    .paw {
+      position: absolute;
+      pointer-events: none;
+      opacity: .07;
+      font-size: 36px;
+      user-select: none;
+    }
+
+    .about-section h2 {
+      font-family: var(--font-head);
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .about-section > .section-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--gray);
+      max-width: 500px;
+      margin: 0 auto 30px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    /* Circular overlapping dog photos */
+    .dog-collage {
+      position: relative;
+      width: 270px;
+      height: 285px;
+      margin: 48px auto 0;
+    }
+
+    .dog-circle-main {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 215px;
+      height: 215px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .dog-circle-sm {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+    }
+
+    .paw-accent {
+      position: absolute;
+      left: 8px;
+      top: 58px;
+      font-size: 30px;
+      color: var(--pink);
+      line-height: 1.4;
+      filter: drop-shadow(0 2px 6px rgba(233,30,140,.28));
+    }
+
+    /* ============================
+       VISIT SECTION (oval blob)
+    ============================ */
+    .visit-outer {
+      background: #fff;
+      padding: 0 4px;
+      overflow: hidden;
+    }
+
+    .visit-section {
+      background: var(--pink);
+      border-radius: 60% 60% 60% 60% / 12% 12% 12% 12%;
+      padding: 80px 26px 70px;
+      text-align: center;
+      color: #fff;
+      margin: 30px 0;
+    }
+
+    .visit-section h2 {
+      font-family: var(--font-head);
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .visit-section .visit-desc {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.65;
+      max-width: 480px;
+      margin: 0 auto 30px;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-bottom: 30px;
+    }
+
+    .hours-col .day {
+      font-family: var(--font-head);
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .hours-col .time {
+      font-family: var(--font-head);
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .hours-col .note {
+      font-size: 12px;
+      opacity: .78;
+      margin-top: 4px;
+    }
+
+    .visit-photos {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .visit-photos img {
+      width: 100%;
+      max-width: 480px;
+      height: 210px;
+      border-radius: 18px;
+      object-fit: cover;
+      margin: 0 auto;
+    }
+
+    /* ============================
+       PERFECT MATCH SECTION
+    ============================ */
+    .match-section {
+      background: transparent;
+      padding: 0 20px 60px;
+    }
+
+    .match-photo-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      height: 265px;
+      position: relative;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+      /* show background image through frame */
+    }
+    .match-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .match-card {
+      background: var(--pink);
+      border-radius: 24px;
+      padding: 36px 24px;
+      color: #fff;
+      text-align: center;
+      margin: -30px 6px 0;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 8px 30px rgba(233,30,140,.25);
+    }
+
+    .match-card h2 {
+      font-family: var(--font-head);
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .match-card p {
+      font-size: 13px;
+      line-height: 1.75;
+      opacity: .96;
+      font-weight: 500;
+      margin-bottom: 26px;
+    }
+
+    /* ============================
+       FOSTER SECTION
+    ============================ */
+    .foster-section {
+      background: #fff;
+      padding: 68px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .foster-section h2 {
+      font-family: var(--font-head);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    .foster-section p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--gray);
+      max-width: 500px;
+      margin: 0 auto 30px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    /* ============================
+       DONATE SECTION
+    ============================ */
+    .donate-section {
+      background: #fff;
+      padding: 60px 24px;
+      text-align: center;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .donate-section h2 {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 26px;
+    }
+
+    .donate-list {
+      font-size: 14px;
+      line-height: 2.4;
+      margin-bottom: 30px;
+    }
+
+    .donate-list a {
+      color: var(--pink);
+      font-weight: 600;
+    }
+
+    /* ============================
+       FOOTER
+    ============================ */
+    footer {
+      background: #fff;
+      padding: 44px 24px 28px;
+      border-top: 1px solid #efefef;
+    }
+
+    .footer-logo-wrap {
+      margin-bottom: 28px;
+    }
+    .footer-logo-wrap svg { width: 90px; height: 90px; }
+
+    .footer-logo-name {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--pink);
+      margin-top: 6px;
+      letter-spacing: .2px;
+    }
+
+    .footer-block {
+      margin-bottom: 22px;
+    }
+
+    .footer-block-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+
+    .footer-block p,
+    .footer-block a {
+      font-size: 13px;
+      color: var(--pink);
+      line-height: 1.65;
+      display: block;
+      text-decoration: none;
+    }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid #f0f0f0;
+      margin: 24px 0 18px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================
+     NAVIGATION
+============================ -->
+<nav>
+  <a href="#" class="nav-brand">
+    <!-- Logo SVG: rainbow + paw -->
+    <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="55" cy="55" r="52" fill="#fff" stroke="#E91E8C" stroke-width="3.5"/>
+      <!-- Rainbow arcs -->
+      <path d="M18 68 Q55 15 92 68" fill="none" stroke="#E91E8C"   stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M24 74 Q55 24 86 74" fill="none" stroke="#FF6B9D"   stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M30 79 Q55 33 80 79" fill="none" stroke="#FFB3D4"   stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Paw pad -->
+      <ellipse cx="55" cy="90" rx="10" ry="8" fill="#E91E8C"/>
+      <!-- Toes -->
+      <circle cx="42" cy="83" r="5.5" fill="#E91E8C"/>
+      <circle cx="68" cy="83" r="5.5" fill="#E91E8C"/>
+      <circle cx="36" cy="92" r="4.5" fill="#E91E8C"/>
+      <circle cx="74" cy="92" r="4.5" fill="#E91E8C"/>
+    </svg>
+    <span class="brand-text">Animal Rainbow<br>Sanctuary</span>
+  </a>
+  <button class="hamburger" onclick="openMenu()" aria-label="Buka menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ============================
+     MOBILE MENU OVERLAY
+============================ -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="menu-head">
+    <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="55" cy="55" r="52" fill="#fff" stroke="#E91E8C" stroke-width="3.5"/>
+      <path d="M18 68 Q55 15 92 68" fill="none" stroke="#E91E8C" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M24 74 Q55 24 86 74" fill="none" stroke="#FF6B9D" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M30 79 Q55 33 80 79" fill="none" stroke="#FFB3D4" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="55" cy="90" rx="10" ry="8" fill="#E91E8C"/>
+      <circle cx="42" cy="83" r="5.5" fill="#E91E8C"/>
+      <circle cx="68" cy="83" r="5.5" fill="#E91E8C"/>
+      <circle cx="36" cy="92" r="4.5" fill="#E91E8C"/>
+      <circle cx="74" cy="92" r="4.5" fill="#E91E8C"/>
+    </svg>
+    <button class="menu-close" onclick="closeMenu()" aria-label="Tutup menu">✕</button>
+  </div>
+  <a href="#" class="mlink" onclick="closeMenu()">Beranda</a>
+  <a href="#tentang" class="mlink" onclick="closeMenu()">Tentang Kami <span class="mlink-arrow">›</span></a>
+  <a href="#adopsi" class="mlink" onclick="closeMenu()">Adopsi <span class="mlink-arrow">›</span></a>
+  <a href="#foster" class="mlink" onclick="closeMenu()">Foster</a>
+  <a href="#relawan" class="mlink" onclick="closeMenu()">Relawan</a>
+  <a href="#serah" class="mlink" onclick="closeMenu()">Serah Terima</a>
+  <a href="#acara" class="mlink" onclick="closeMenu()">Acara &amp; Penggalangan Dana</a>
+  <a href="#kontak" class="mlink" onclick="closeMenu()">Kontak</a>
+</div>
+
+<!-- ============================
+     HERO
+============================ -->
+<section class="hero">
+  <img
+    class="hero-photo"
+    src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=85"
+    alt="Anjing manis di taman"
+  />
+  <div class="hero-card">
+    <h1>Merawat Setiap Jiwa, Satu Langkah Kecil Setiap Harinya</h1>
+    <p>
+      Menghubungkan para relawan berdedikasi dengan hewan-hewan yang membutuhkan
+      rumah penuh kasih dan kesempatan baru yang indah
+    </p>
+    <a href="#kontak" class="btn-dark">Hubungi Kami</a>
+  </div>
+</section>
+
+<!-- ============================
+     ABOUT / MISSION
+============================ -->
+<section class="about-section" id="tentang">
+  <!-- Paw watermarks scattered -->
+  <span class="paw" style="top:22px; left:14px; font-size:44px;">🐾</span>
+  <span class="paw" style="top:100px; right:16px; font-size:30px; transform:rotate(20deg)">🐾</span>
+  <span class="paw" style="top:55%; left:6px; font-size:32px; transform:rotate(-15deg)">🐾</span>
+  <span class="paw" style="top:45%; right:8px; font-size:28px; transform:rotate(10deg)">🐾</span>
+  <span class="paw" style="bottom:60px; left:18px; font-size:38px; transform:rotate(-5deg)">🐾</span>
+  <span class="paw" style="bottom:20px; right:14px; font-size:34px; transform:rotate(18deg)">🐾</span>
+
+  <h2>Perlindungan Hewan Penuh Kasih<br>di Seluruh Indonesia</h2>
+  <p class="section-desc">
+    Misi Animal Rainbow Sanctuary adalah membantu kamu menemukan sahabat berbulu yang sempurna.
+    Dengan pengalaman lebih dari satu dekade, kami berdedikasi mencocokkan kamu dengan hewan
+    yang sesuai dengan gaya hidupmu — melalui organisasi penyelamatan hewan kami yang terpercaya
+    dan penuh dedikasi.
+  </p>
+  <a href="#adopsi" class="btn-pink">Jelajahi Hewan Adopsi</a>
+
+  <!-- Two circular overlapping photos -->
+  <div class="dog-collage">
+    <span class="paw-accent">🐾<br>🐾</span>
+    <img
+      class="dog-circle-main"
+      src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=500&q=85"
+      alt="Anjing lucu"
+    />
+    <img
+      class="dog-circle-sm"
+      src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=300&q=85"
+      alt="Hewan peliharaan kesayangan"
+    />
+  </div>
+</section>
+
+<!-- ============================
+     VISIT SECTION
+============================ -->
+<div class="visit-outer">
+  <section class="visit-section" id="kunjungi">
+    <h2>Siap Berkunjung?</h2>
+    <p class="visit-desc">
+      Toko kami berada di Pasar Hewan Pelangi, Bandung, Jawa Barat.<br>
+      Kami berlokasi di Gedung 3 di bagian belakang pasar &mdash; hanya beberapa langkah
+      dari area parkir! Cek halaman Acara &amp; Penggalangan Dana kami untuk tetap update!
+    </p>
+
+    <div class="hours-row">
+      <div class="hours-col">
+        <div class="day">Rabu</div>
+        <div class="time">09.00–14.00</div>
+        <div class="note">Bus Tersedia</div>
+      </div>
+      <div class="hours-col">
+        <div class="day">Minggu</div>
+        <div class="time">09.00–15.00</div>
+        <div class="note">Bus Tersedia</div>
+      </div>
+    </div>
+
+    <a href="#acara" class="btn-dark">Jadwal Acara!</a>
+
+    <div class="visit-photos">
+      <img
+        src="https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=700&q=80"
+        alt="Lokasi kami di siang hari"
+      />
+      <img
+        src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=700&q=80"
+        alt="Lokasi kami di malam hari"
+      />
+    </div>
+  </section>
+</div>
+
+<!-- ============================
+     FINDING PERFECT MATCH
+============================ -->
+<section class="match-section" id="adopsi">
+  <div class="match-photo-frame">
+    <img
+      src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?auto=format&fit=crop&w=700&q=85"
+      alt="Seorang ibu menggendong anjing kecil berbulu putih"
+    />
+  </div>
+  <div class="match-card">
+    <h2>Menemukan Pasangan<br>Sempurnamu</h2>
+    <p>
+      Kami percaya setiap rumah dan setiap hewan itu istimewa. Untuk memastikan hewan-hewan rescue kami
+      menemukan rumah yang benar-benar tepat, kami luangkan waktu untuk benar-benar mengenal gaya hidup
+      dan keseharian kamu. Dari sanalah keajaiban terjadi &mdash; kecocokan yang bijaksana, penuh cinta,
+      dan berakhir dengan senyum bahagia untuk kamu dan sahabat berbulu barumu.
+    </p>
+    <a href="#kontak" class="btn-dark">Pelajari Lebih Lanjut</a>
+  </div>
+</section>
+
+<!-- ============================
+     FOSTER SECTION
+============================ -->
+<section class="foster-section" id="foster">
+  <span class="paw" style="top:20px; right:14px; font-size:52px; transform:rotate(12deg)">🐾</span>
+  <span class="paw" style="top:45%; left:8px; font-size:34px; transform:rotate(-18deg)">🐾</span>
+  <span class="paw" style="bottom:30px; left:14px; font-size:40px; transform:rotate(5deg)">🐾</span>
+  <span class="paw" style="bottom:80px; right:10px; font-size:28px; transform:rotate(-10deg)">🐾</span>
+
+  <h2>Jadilah Orang Tua Asuh</h2>
+  <p>
+    Menjadi orang tua asuh adalah sebuah komitmen yang berarti sekaligus sangat memuaskan &mdash;
+    memberikan rumah yang hangat dan penuh kasih sementara hewan-hewan cantik ini berpindah dari
+    shelter menuju rumah selamanya. Tanpa para foster, sebuah rescue tidak akan bisa bertahan.
+    Meski tantangan seperti masalah kesehatan atau kebiasaan tertentu mungkin muncul, tim kami
+    siap memberikan dukungan penuh di setiap langkahnya. Para foster adalah jantung dari
+    Animal Rainbow Sanctuary. Untuk tahu lebih lanjut tentang bagaimana kamu bisa membuat
+    perbedaan nyata, kunjungi halaman Foster kami hari ini.
+  </p>
+  <a href="#" class="btn-pink">Daftar di Sini</a>
+</section>
+
+<!-- ============================
+     DONATE SECTION
+============================ -->
+<section class="donate-section" id="donasi">
+  <h2>Donasi Hari Ini</h2>
+  <div class="donate-list">
+    <p><strong>GD Payments:</strong> <a href="#">https://pay.animalrainbowsanctuary.com/donate</a></p>
+    <p>Venmo: <strong>@ARS1</strong></p>
+    <p>Transfer Bank: <strong>BCA 123-456-7890</strong></p>
+    <p>Dana / OVO: <strong>@ARS_Rainbow</strong></p>
+  </div>
+  <a href="#" class="btn-dark">Halaman Donasi</a>
+</section>
+
+<!-- ============================
+     FOOTER
+============================ -->
+<footer id="kontak">
+  <div class="footer-logo-wrap">
+    <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="55" cy="55" r="52" fill="#fff" stroke="#E91E8C" stroke-width="3.5"/>
+      <path d="M18 68 Q55 15 92 68" fill="none" stroke="#E91E8C"  stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M24 74 Q55 24 86 74" fill="none" stroke="#FF6B9D"  stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M30 79 Q55 33 80 79" fill="none" stroke="#FFB3D4"  stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="55" cy="90" rx="10" ry="8" fill="#E91E8C"/>
+      <circle cx="42" cy="83" r="5.5" fill="#E91E8C"/>
+      <circle cx="68" cy="83" r="5.5" fill="#E91E8C"/>
+      <circle cx="36" cy="92" r="4.5" fill="#E91E8C"/>
+      <circle cx="74" cy="92" r="4.5" fill="#E91E8C"/>
+    </svg>
+    <p class="footer-logo-name">Animal Rainbow Sanctuary</p>
+  </div>
+
+  <div class="footer-block">
+    <p class="footer-block-title">Lokasi Pasar Hewan Pelangi</p>
+    <p>Jl. Raya Pasar Hewan No. 3, Gedung 3</p>
+    <p>Bandung, Jawa Barat 40111</p>
+  </div>
+
+  <div class="footer-block">
+    <p class="footer-block-title">Alamat Surat</p>
+    <p>Jl. Pelangi Raya No. 19</p>
+    <p>Bandung, Jawa Barat 40222</p>
+  </div>
+
+  <div class="footer-block">
+    <a href="tel:+62221234567">📞 (022) 123-4567</a>
+    <a href="mailto:halo@animalrainbowsanctuary.com">✉️ halo@animalrainbowsanctuary.com</a>
+  </div>
+
+  <hr class="footer-divider" />
+  <div class="footer-bottom">
+    <p>© 2026, Animal Rainbow Sanctuary. Semua Hak Dilindungi.</p>
+  </div>
+</footer>
+
+<!-- ============================
+     JAVASCRIPT
+============================ -->
+<script>
+  function openMenu() {
+    document.getElementById('mobileMenu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  // Close on backdrop tap
+  document.getElementById('mobileMenu').addEventListener('click', function(e) {
+    if (e.target === this) closeMenu();
+  });
+</script>
+
+</body>
+</html>
